@@ -15,7 +15,10 @@ scope law.
 **Task:** capture the user's input with the lowest friction, as a **child note of today's day note**. Do
 **not** classify or move it — that is `/sb-triage`.
 
-1. **Find today's day note** (Daily `_Schema` §3): `#dateNote=YYYY-MM-DD` within Daily. If it does not
+1. **Find today's day note** (Daily `_Schema` §3): `#dateNote=YYYY-MM-DD` within Daily. Take today's
+   date from the system clock, not from the conversation, which can be days old after a resume: run
+   `date +%F` (bash) or `Get-Date -Format yyyy-MM-dd` (PowerShell) if you can run a command; otherwise
+   state the date your client gives and ask the user to confirm it before you create a day note. If it does not
    exist, create it (and any missing year/week parents) exactly as Daily `_Schema` §3 describes —
    patterns, labels, template and sorting read from the Daily root. Say that you created it.
 2. **Create the capture** under the day note: `type=text`, a short title you propose and state, the

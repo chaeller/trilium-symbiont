@@ -20,6 +20,15 @@ Each release lists what changed and, under **Upgrade**, what you have to do. The
   (video on YouTube, slides as PDF in `docs/`).
 - **CI:** current major versions of the GitHub actions (Node 24 runtime) and Node 24 for the Node twins.
 
+### Fixed
+- **`/sb-daily` and `/sb-capture` take today's date from the system clock**, not from the conversation.
+  A resumed conversation can carry a date that is days old, so the skills used to open or create the
+  wrong day note. Without a clock, they state the date they assume and ask before creating a day note.
+
+### Upgrade
+- Kiro and Claude Code: nothing to do (the skills are linked to the repo); `git pull` is enough.
+- Claude Desktop: re-upload the ZIPs of `sb-daily` and `sb-capture`.
+
 ## [1.0.0] — 2026-11-12
 
 **Initial release.** Trilium Symbiont turns a Trilium instance into an agent-assisted personal knowledge

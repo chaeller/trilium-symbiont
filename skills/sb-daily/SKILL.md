@@ -16,6 +16,13 @@ then read the **Daily** `_Schema` (`#sbType=schema` within `#sbSpace=daily`) —
 notes, §6 weekly review. The user's request may name a date (`YYYY-MM-DD`) or a week; default to
 **today** / the current week.
 
+**Today comes from the clock, not from the conversation.** A resumed or long-running conversation can
+carry a date that is days old. Before you look up or create any day or week note, read the current local
+date from the system clock if you can run a command (`date +%F` in bash, `Get-Date -Format yyyy-MM-dd`
+in PowerShell), and use it for "today", "yesterday" and "this week". If you cannot read the clock, take
+the date your client gives for this session, state it, and ask the user to confirm it before you
+create a day or week note.
+
 ## A. Today's journal note (default)
 
 1. **Find** the day note: `#dateNote=YYYY-MM-DD` within the Daily root.
