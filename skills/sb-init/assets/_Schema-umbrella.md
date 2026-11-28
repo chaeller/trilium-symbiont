@@ -162,6 +162,12 @@ human-written paragraph there. Corrections to agent-written notes are captured a
 
 - **`_Log` notes** (`#sbType=log`, code notes) are append-only, oldest first. One line per **mutation**:
   `YYYY-MM-DD HH:MM · actor · [operation] what changed`. Reads (query, lint report) are not logged.
+- **Date and time come from the clock.** Every date and time the agent writes or works with — a log
+  timestamp, today's day note, "yesterday", "this week", a due date — is read from the system clock when
+  it is needed (`date '+%Y-%m-%d %H:%M'` in bash, `Get-Date -Format 'yyyy-MM-dd HH:mm'` in PowerShell).
+  Never take it from the conversation, which can be days old after a resume, and never estimate it.
+  Without a clock, state the date and time you assume and ask the user to confirm them before you write
+  a dated note or a log line.
 - **Where:** `Hubs/_Log` logs every agent mutation in Hubs and Cockpit (tasks, syntheses, hubs,
   proposals); `Sources/_Log` logs mutations in Sources. Daily has no `_Log`
   (it is your journal; Trilium revisions are the backstop).

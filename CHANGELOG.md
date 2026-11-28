@@ -24,10 +24,15 @@ Each release lists what changed and, under **Upgrade**, what you have to do. The
 - **`/sb-daily` and `/sb-capture` take today's date from the system clock**, not from the conversation.
   A resumed conversation can carry a date that is days old, so the skills used to open or create the
   wrong day note. Without a clock, they state the date they assume and ask before creating a day note.
+- **Umbrella `_Schema` §6: date and time come from the clock** for every skill — log timestamps, "this
+  week", due dates — never from the conversation and never estimated. Without a clock, the agent states
+  what it assumes and asks before writing.
 
 ### Upgrade
-- Kiro and Claude Code: nothing to do (the skills are linked to the repo); `git pull` is enough.
-- Claude Desktop: re-upload the ZIPs of `sb-daily` and `sb-capture`.
+- Run `/sb-sync` to bring the new umbrella `_Schema` text into your instance.
+- Kiro and Claude Code: the skills are linked to the repo; `git pull` is enough.
+- Claude Desktop: re-upload the ZIPs of `sb-daily`, `sb-capture` and `sb-init` (`/sb-sync` reads the
+  new rulebook from the installed `sb-init`).
 
 ## [1.0.0] — 2026-11-12
 
