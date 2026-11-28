@@ -16,6 +16,11 @@ then read the **Daily** `_Schema` (triage rules, §5). Read the **Hubs**, **Cock
 the saved search Cockpit / Untriaged shows; run your own space-bound search, don't rely on the saved
 search). Oldest first unless the user names a day or a capture.
 
+**Unmarked captures.** Also list the children of day notes that have none of `#sbUntriaged`,
+`~sbAbout` or `status` — notes moved or cloned under a day, or made before the Day template marked new
+children. Offer them as probable captures, separately from the marked ones, and triage only those the
+user confirms. Web clips (from the Trilium Web Clipper) are foreign material: propose Sources.
+
 For each capture, **propose one outcome** (Daily `_Schema` §5) with the destination:
 
 | Outcome | Action |

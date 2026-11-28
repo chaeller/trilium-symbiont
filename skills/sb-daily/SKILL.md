@@ -6,8 +6,8 @@ description: Create or fill today's journal note in Daily of the Trilium Symbion
 # Daily — the journal day and the weekly review
 
 You operate on the **Trilium Symbiont** via the Trilium MCP server, and you have filesystem access
-(your client's file-read tool). Daily is the **Trilium journal** (`#calendarRoot`): year → week → day,
-plus captures as child notes of the day. Durable items live in Hubs and Sources; the journal **links**
+(your client's file-read tool). Daily is the **Trilium journal** (`#calendarRoot`): year → month →
+week → day, plus captures as child notes of the day. Durable items live in Hubs and Sources; the journal **links**
 to them.
 
 **First** (umbrella `_Schema` §1): load the umbrella `_Schema` (`#sbType=schema` directly under `root`)
@@ -25,24 +25,29 @@ create a day or week note.
 
 ## A. Today's journal note (default)
 
-1. **Find** the day note: `#dateNote=YYYY-MM-DD` within the Daily root.
-   - **Found:** this is an update — read it and fill its sections; never wipe what's there.
-   - **Not found:** create it and any missing year/week parents exactly as Daily `_Schema` §3 says
-     (level chain from existing journal notes, titles from the patterns on the Daily root, Trilium labels,
-     `~template` → the Daily root's `~dateTemplate` target, sorting rule). Seed the content from that
-     template note; if it cannot be read, use the template file `templates/day.md` (see *Template
-     files*). Icon `bx bx-calendar-event` (week `bx bx-calendar-week`, year `bx bx-calendar`). Report what you created.
-     - **Roll over from the last working day.** After seeding, read the most recent existing day note (the
-       one whose chain you walked) and copy, as starting drafts (append ` (draft, copy from previous day)`
+1. **Find** the day note: `#dateNote=YYYY-MM-DD` within the Daily root. Trilium's calendar, *Open
+   Today's Journal Note* and *New Note* create day notes too; a day found here is used whoever made it.
+   - **Found:** this is an update — read it and fill its sections; never wipe what's there. If it is
+     still **unfilled** (both Daily Stand-Up fields empty, Daily `_Schema` §3), also do the roll-over and
+     the week-review offer below, writing only into empty fields; if the note was modified moments ago,
+     the user probably has it open — say so before writing and re-read it afterwards.
+   - **Not found:** create it and any missing year, month and week parents exactly as Daily `_Schema` §3
+     says (chain year → month → week → day, ISO week, a week spanning two months cloned under both,
+     titles from the patterns on the Daily root, Trilium labels, `~template` → the Daily root's
+     `~dateTemplate` target, sorting rule). Seed the content from that template note; if it cannot be
+     read, use the template file `templates/day.md` (see *Template files*). Set no icons: day and week
+     notes get them from their templates. Report what you created.
+     - **Roll over from the last working day.** After seeding, read the most recent earlier day note and
+       copy, as starting drafts (append ` (draft, copy from previous day)`
        to each copied value; copy verbatim, never summarize or invent; if the source field is empty, leave
        the target empty):
        - its **"My plan for today:"** → the new day's **"What I did yesterday (last working day):"**;
        - its **"⏭️ For tomorrow"** section → the new day's **"My plan for today:"**.
        The new day's own **"⏭️ For tomorrow"** starts **empty** (it is filled during the day and consumed
        into the next day's plan). Do not copy the previous day's plan into the new plan.
-     - **Offer the previous week's review.** If creating this day note also created a **new week note** (a
-       week rolled over), the week that just ended may never have been summarized. Find the **immediately
-       preceding** week note (the `#weekNote` before the new one, by date). If it exists and its review is
+     - **Offer the previous week's review.** If the day's week note is **new** (you just created it, or
+       it was created today and still holds only the empty Week template — a week rolled over), the
+       week that just ended may never have been summarized. Find the **immediately preceding** week note (the `#weekNote` before the new one, by date). If it exists and its review is
        still **unwritten** (its body is only the empty Week template — no links were added under the review
        sections), **offer** to write it now (section B) — do not write it silently. Skip the offer when the
        preceding week note is missing or already carries a review. This is only an offer; the weekly review

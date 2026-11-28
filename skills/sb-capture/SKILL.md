@@ -19,10 +19,12 @@ scope law.
    date from the system clock, not from the conversation, which can be days old after a resume: run
    `date +%F` (bash) or `Get-Date -Format yyyy-MM-dd` (PowerShell) if you can run a command; otherwise
    state the date your client gives and ask the user to confirm it before you create a day note. If it does not
-   exist, create it (and any missing year/week parents) exactly as Daily `_Schema` §3 describes —
-   patterns, labels, template and sorting read from the Daily root. Say that you created it.
+   exist, create it (and any missing year, month and week parents) exactly as Daily `_Schema` §3
+   describes — chain, ISO week, patterns, labels, template and sorting read from the Daily root, no icons
+   of its own. Say that you created it.
 2. **Create the capture** under the day note: `type=text`, a short title you propose and state, the
-   user's input as content (URLs and pasted text as they are). Set **`#sbUntriaged`**. If it is a thought
+   user's input as content (URLs and pasted text as they are). Set **`#sbUntriaged`** (the Day template's `#child:sbUntriaged` usually
+   sets it already; setting it again updates the same label). If it is a thought
    or idea (not a to-do, link or fact), also set **`#sbMaturity=seed`**. No `#sbType`, no `#sbOrigin`
    (own input is the default in Daily).
 3. **Several items** in one request → one capture note each.

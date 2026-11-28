@@ -54,6 +54,11 @@ Say which source you used; if it has no `skeleton.md`, STOP (`🚫`).
    (optional reading): [ADR 0001](https://github.com/chaeller/trilium-symbiont/blob/main/docs/adr/0001-sync-owns-skeleton-descriptions.md).)
 4. **Skeleton icons** — the `iconClass` of every note listed in `skeleton.md`, compared to the value
    there.
+4a. **Template attributes** — the labels and relations `skeleton.md` lists for the template notes
+   (`Daily/_Templates/Day`, `Daily/_Templates/Week`, `Hubs/_Templates/Hub`, `Hubs/_Templates/Synthesis`),
+   e.g. `#child:sbUntriaged` on Day and `#sbControl=auto` on Week. Report each one that is **missing**
+   on the live template or has a different value or inheritable flag (`Day — missing: #child:sbUntriaged`).
+   Labels the user added to a template are not in `skeleton.md`: leave them and don't list them.
 5. **Steering file (on disk, client-specific, optional)** — the installed steering file ↔ the repo's
    `steering/trilium-symbiont.md`. On Kiro/Claude Code the steering is meant to be a **live link** to
    the repo, so normally there is nothing to sync; this item only matters when the install degraded to a
@@ -98,7 +103,8 @@ ID-free). For each item say: identical, or **what differs** (which sections). Fo
 `Note — live: x  repo: y`. For the steering file, state whether it is a live link (nothing to do), absent
 (skipped), or a diverged copy. For installed skill copies, do the same per skill and note any that are
 links (skipped), ZIP-bundled (reported, not touched), or not installed (a new skill). Present a compact
-**divergence report** grouped as Rulebooks / Templates / Icons / Steering file / Installed skills, plus a
+**divergence report** grouped as Rulebooks / Templates / Template attributes / Icons / Steering file /
+Installed skills, plus a
 short "instance-specific, left as-is" list.
 
 ### 2. Confirm (per item)
@@ -110,6 +116,8 @@ deliberately customized template) is a normal choice.
 - **Rulebooks and templates:** write the repo file content into the live note (`set_note_content`).
   Before replacing a note that holds live-only in-text links, ask whether to keep them.
 - **Icons:** `set_attribute iconClass` to the repo value.
+- **Template attributes:** `set_attribute` with the name, value and inheritable flag from `skeleton.md`.
+  Never remove an attribute from a template.
 - **Version label:** `set_attribute sbVersion` on the umbrella `_Schema` to the repo value (same major only).
 - **Steering file:** overwrite the installed **copy** on disk with the repo file's content (a filesystem
   write, not an MCP call). Only ever write the installed copy — never the repo file, and never when the

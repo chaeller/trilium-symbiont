@@ -12,9 +12,11 @@ two system notes — this `_README` and the `_Schema` rulebook — and **four sp
 
 ## The four spaces
 
-- **Daily** — your journal (year / week / day, Trilium's calendar) and the inbox for your own captures.
-  A capture is a child note of the day with `#sbUntriaged` until it is processed. The week note holds the
-  weekly review.
+- **Daily** — your journal (year / month / week / day, Trilium's calendar) and the inbox for your own
+  captures. A capture is a child note of the day with `#sbUntriaged` until it is processed. The week note
+  holds the weekly review. Trilium's *Calendar*, *Open Today's Journal Note* and *New Note* work with it:
+  they open or create the same day notes, and a note made with *New Note* or the Trilium Web Clipper
+  lands under today's day note as a capture.
 - **Cockpit** — views only: the Kanban Board (clones of your tasks), saved searches (Untriaged, Areas, Due
   & blocked, Ideas & thoughts) and the Proposals queue.
 - **Hubs** — your topics. A hub holds its areas (responsibilities), projects (with tasks), notes, and a
@@ -25,10 +27,24 @@ two system notes — this `_README` and the `_Schema` rulebook — and **four sp
 Hubs and Sources together are the **LLM wiki** (Karpathy's pattern): immutable sources → compiled
 synthesis → index, log, lint.
 
+## After installation: two Trilium options
+
+Set these once in Trilium's options (language and region section); the agent cannot read or set them:
+
+- **First day of the week:** Monday.
+- **First week of the year:** *First week contains first Thursday (ISO 8601)*. The install default
+  (*First week contains first day of the year*) numbers weeks differently from the agent around the turn
+  of the year.
+
+Change the week option only while no week note after week 52 exists; Trilium does not renumber existing
+week notes.
+
 ## How things flow
 
 1. **Capture** your own input into today's journal (`/sb-capture`); put foreign material into Sources
-   (`/sb-research` or by hand).
+   (`/sb-research` or by hand). Web pages clipped with the **Trilium Web Clipper** land in today's
+   journal as captures; triage moves them to Sources. The Obsidian Web Clipper has no connection to
+   Trilium and is not supported.
 2. **Triage** open captures (`/sb-triage`, the view Cockpit / Untriaged): move each under a hub, area or
    project, turn it into a task, leave it in the journal pointing to a hub (`~sbAbout`), or discard it.
 3. **Ingest** sources into hub syntheses (`/sb-ingest`); **ask** the system (`/sb-query`).

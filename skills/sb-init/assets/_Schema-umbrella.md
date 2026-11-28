@@ -1,6 +1,6 @@
 # _Schema — umbrella rulebook "Trilium Symbiont"
 
-> `#sbType=schema` · `#sbVersion=1.0.0` · The **shared rulebook** of the whole system. The AI agent reads this
+> `#sbType=schema` · `#sbVersion=1.1.0` · The **shared rulebook** of the whole system. The AI agent reads this
 > note **first, every session**, before doing anything (find it with `search_notes` for `#sbType=schema`
 > and take the hit directly under `root`). Each space has its own `_Schema` (the `#sbType=schema` note
 > **within** that space root) with the space-specific rules.
@@ -15,7 +15,7 @@ human** (natural language or an `/sb-*` skill).
 
 | Space | `#sbSpace` | Ordered by | Holds | Owner |
 |-------|-----------|-----------|-------|-------|
-| **Daily** | `daily` | time | the Trilium journal (year / week / day) and the inbox for your own captures | you; the agent writes weekly reviews |
+| **Daily** | `daily` | time | the Trilium journal (year / month / week / day) and the inbox for your own captures | you; the agent writes weekly reviews |
 | **Cockpit** | `cockpit` | views | Kanban Board, saved searches, the Proposals queue | clones, searches, proposals and home-less tasks only |
 | **Hubs** | `hubs` | topic | hubs with areas, projects, tasks, notes, syntheses, concepts; `Principles` | you (structure); the agent maintains syntheses, concepts, indexes |
 | **Sources** | `sources` | origin | immutable foreign sources | you curate, the agent reads |

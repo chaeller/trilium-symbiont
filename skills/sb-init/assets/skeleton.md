@@ -1,7 +1,7 @@
 # Skeleton — the tree (build specification)
 
 > The single source for the tree `/sb-init` builds and the icons `/sb-sync` compares.
-> Version: `#sbVersion=1.0.0`. Asset paths are relative to this file's folder.
+> Version: `#sbVersion=1.1.0`. Asset paths are relative to this file's folder.
 > Notes are listed **in build order**; build order = tree order. Flag labels (e.g. `readOnly`) take an
 > empty value. Relations point to notes created earlier in the build (use the captured noteIds — never a
 > hard ID in this file).
@@ -11,7 +11,7 @@
 | # | Title | Type | Content | Labels / relations | Icon |
 |---|-------|------|---------|--------------------|------|
 | 1 | `_README` | text | `assets/_README.md` | `#readOnly` | `bx bx-info-circle` |
-| 2 | `_Schema` | code, `text/markdown` | `assets/_Schema-umbrella.md` | `#sbType=schema`, `#sbVersion=1.0.0`, `#readOnly` | `bx bx-paragraph` |
+| 2 | `_Schema` | code, `text/markdown` | `assets/_Schema-umbrella.md` | `#sbType=schema`, `#sbVersion=1.1.0`, `#readOnly` | `bx bx-paragraph` |
 | 3 | `Daily` | text | `desc: Daily` (below) | `#sbSpace=daily`, `#readOnly`, journal labels (below) | `bx bx-calendar` |
 | 4 | `Cockpit` | text | `desc: Cockpit` (below) | `#sbSpace=cockpit`, `#readOnly` | `bx bx-tachometer` |
 | 5 | `Hubs` | text | `desc: Hubs` (below) | `#sbSpace=hubs`, `#readOnly` | `bx bx-network-chart` |
@@ -31,7 +31,7 @@ hand-editable.
 
 | Key | Note | Description content |
 |-----|------|---------------------|
-| `desc: Daily` | `Daily` | Your journal, ordered by time: year → week → day, plus the captures that land here first. Durable knowledge lives in Hubs and Sources; the journal links to it. |
+| `desc: Daily` | `Daily` | Your journal, ordered by time: year → month → week → day, plus the captures that land here first. Durable knowledge lives in Hubs and Sources; the journal links to it. |
 | `desc: Cockpit` | `Cockpit` | Views onto the system, not content: the Kanban Board, saved searches and the Proposals queue. |
 | `desc: Hubs` | `Hubs` | The topic map: hubs with their areas, projects, tasks, notes, syntheses and concepts, plus the Principles. The compiled half of the wiki. |
 | `desc: Sources` | `Sources` | Material you did not write — articles, documentation, research — kept immutable and ordered by origin. The raw half of the wiki. |
@@ -47,7 +47,7 @@ hand-editable.
 |-------|------|---------|--------------------|------|
 | `_Schema` | code, `text/markdown` | `assets/daily/_Schema.md` | `#sbType=schema`, `#readOnly` | `bx bx-paragraph` |
 | `_Templates` | text | `desc: _Templates` | `#top`, `#readOnly` | `bx bx-layout` |
-| ↳ `Day` (under `_Templates`) | text | `assets/templates/day.md` | `#template` | `bx bx-calendar-event` |
+| ↳ `Day` (under `_Templates`) | text | `assets/templates/day.md` | `#template`, `#child:sbUntriaged` | `bx bx-calendar-event` |
 | ↳ `Week` (under `_Templates`) | text | `assets/templates/week.md` | `#template`, `#sbControl=auto` | `bx bx-calendar-week` |
 
 **Journal labels on the Daily root** (the defaults — the human may change them; skills read the live
@@ -64,8 +64,17 @@ values, Daily `_Schema` §2):
 | `~dateTemplate` | → `_Templates/Day` |
 | `~weekTemplate` | → `_Templates/Week` |
 
-No year, week or day notes are created at setup; the first `/sb-daily` or `/sb-capture`, or a click in
-Trilium's calendar, creates them.
+`#child:sbUntriaged` on the Day template is **not** inheritable and has an empty value. Trilium copies it
+onto every note created as a child of a day note, so notes from the inbox (*New Note*, the Trilium Web
+Clipper) arrive as captures with their own `#sbUntriaged` (Daily `_Schema` §4).
+
+Trilium always builds the chain **year → month → week → day**; the month level needs no pattern (Trilium's
+default title is `{monthNumberPadded} - {month}`). No year, month, week or day notes are created at setup;
+the first `/sb-daily` or `/sb-capture`, or a click in Trilium's calendar, creates them.
+
+**Trilium options (set by hand, not reachable over MCP):** *First day of the week* = **Monday**, *First
+week of the year* = **First week contains first Thursday (ISO 8601)**. The install default of the second
+option is not ISO; `/sb-init` asks the user to set both (Daily `_Schema` §2).
 
 ## Under Cockpit
 
@@ -112,7 +121,7 @@ These are seeds only: columns and card attributes are human-owned and adapted pe
 | ↳ `Synthesis` (under `_Templates`) | text | `assets/templates/synthesis.md` | `#template` | `bx bx-book-open` |
 | `Principles` | text | `# Principles` + "One sentence per principle, each linking to its note. Written by you; the agent only proposes." | `#sbType=hub`, `#sbControl=manual` | `bx bx-compass` |
 
-Templates carry no `#sb*` labels except where noted (a template's labels are inherited by every note
+Templates carry no `#sb*` labels except where noted (Week: `#sbControl=auto`; Day: `#child:sbUntriaged`) (a template's labels are inherited by every note
 created from it); skills set the labels on the new note.
 
 ## Under Sources
@@ -138,5 +147,5 @@ created from it); skills set the labels on the new note.
 | task | `bx bx-task` |
 | hub `Open` search | `bx bx-task` |
 | proposal | `bx bx-message-square-dots` |
-| year / week / day note | `bx bx-calendar` / `bx bx-calendar-week` / `bx bx-calendar-event` |
+| year / month / week / day note | none of its own: week and day get theirs from the Week and Day templates; year and month notes have none, as when Trilium creates them |
 | source | `bx bx-file` |

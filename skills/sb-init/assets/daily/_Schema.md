@@ -8,7 +8,7 @@
 
 ## 0. Purpose
 
-Daily is ordered by **time**. It is your journal (one note per day, grouped by year and week) and the
+Daily is ordered by **time**. It is your journal (one note per day, grouped by year, month and week) and the
 place where your own quick captures land first — what comes to mind belongs to a day before it belongs to
 a topic. Foreign material (web clips, research) does **not** go here; it goes straight to Sources.
 
@@ -19,13 +19,21 @@ Daily                     #sbSpace=daily #calendarRoot #enableWeekNote #weekPatt
 │                         #sorted #sortDirection=desc ~dateTemplate ~weekTemplate
 ├── _Schema               #sbType=schema #readOnly         (this note)
 ├── _Templates            #top                              template container
-│   ├── Day               #template                         → ~dateTemplate
+│   ├── Day               #template #child:sbUntriaged      → ~dateTemplate
 │   └── Week              #template #sbControl=auto         → ~weekTemplate
 └── 2026                  #yearNote
-    └── 2026-W44          #weekNote                         week note = weekly review
-        └── 2026-11-01 Sunday   #dateNote=2026-11-01        day note
-            └── a capture       #sbUntriaged                your input, one note per capture
+    ├── 11 - November     #monthNote
+    │   └── 2026-W49      #weekNote                         week note = weekly review
+    │       ├── 2026-11-30 Monday   #dateNote=2026-11-30    day note
+    │       │   └── a capture       #sbUntriaged            your input, one note per capture
+    │       └── …
+    └── 12 - December     #monthNote
+        └── 2026-W49      (the same note, cloned)           a week spanning two months
+            └── 2026-12-01 Tuesday …
 ```
+
+A week note that spans a month or year boundary is **one** note, cloned under every month it touches;
+Trilium never makes a duplicate.
 
 Day and week notes carry no `#sbType`; Trilium's own labels (`#dateNote`, `#weekNote`, `#yearNote`,
 `#monthNote`) identify them. Their content is **yours** (effective control `manual`), except the week
@@ -39,55 +47,85 @@ instead of assuming values. Defaults set by `/sb-init` (see `skeleton.md`):
 | Label / relation on Daily | Default | Effect |
 |---------------------------|---------|--------|
 | `#calendarRoot` | — | Daily is the Trilium journal |
-| `#enableWeekNote` | — | a week level between year and day |
+| `#enableWeekNote` | — | a week level between month and day |
 | `#weekPattern` | `{year}-{shortWeek3}` | week title, e.g. `2026-W44` |
 | `#datePattern` | `{isoDate} {weekDay}` | day title, e.g. `2026-11-01 Sunday` |
-| `#monthPattern`, `#yearPattern` | Trilium defaults | only if a month level is used |
+| `#monthPattern`, `#yearPattern` | not set: Trilium defaults `{monthNumberPadded} - {month}`, `{year}` | month title e.g. `11 - November`; the month level always exists |
 | `#sorted`, `#sortDirection=desc` | — | newest first |
 | `~dateTemplate` → `_Templates/Day` | — | template for new day notes |
 | `~weekTemplate` → `_Templates/Week` | — | template for new week notes |
 
 You may change any of these in Trilium; the skills follow the live values.
 
+**Trilium options (prerequisite).** Two application options decide how Trilium numbers weeks. Set them
+by hand once (Options, language and region section); the agent can't read them over MCP:
+
+| Option | Required value |
+|--------|----------------|
+| First day of the week | **Monday** |
+| First week of the year | **First week contains first Thursday (ISO 8601)** |
+
+The install default of the second option, *First week contains first day of the year*, is not ISO: it
+puts 2026-12-28 into `2027-W01` instead of `2026-W53`. With the ISO option, Trilium's week notes match
+§3 exactly. Trilium does not renumber existing week notes, so change the option only while no week note
+after week 52 exists.
+
 ## 3. Finding or creating a day note
 
 **Find:** `search_notes` for `#dateNote=YYYY-MM-DD` with `ancestorNoteId = <Daily root>`. If Trilium
-created the day (calendar widget), it is found here — use it.
+created the day (the calendar, *Open Today's Journal Note* or *New Note*), it is found here — use it, and
+fill it if it is still unfilled (below).
 
 **Create (only if not found).** The agent rebuilds what Trilium would create, so a later click in the
 calendar finds the same note:
 
-1. **Level chain.** Take the most recent existing note with `#dateNote` under Daily and walk its parents
-   up to the Daily root; the labels on the way (`#yearNote`, `#monthNote`, `#weekNote`) give the chain
-   (e.g. year → week → day, or year → month → week → day). If there is no day note yet, use year → week →
-   day when `#enableWeekNote` is set, otherwise year → month → day.
-2. **Parents.** For each level above the day, find the existing parent by its label within Daily
-   (`#yearNote=YYYY`; `#monthNote=YYYY-MM`; for the week, prefer the week note that **already holds
-   another day of the same Monday–Sunday week**, else `#weekNote` with the ISO week value). Create only
-   the missing levels.
+1. **Level chain.** Trilium always builds **year → month → week → day** when the Daily root has
+   `#enableWeekNote`, and **year → month → day** without it. Use that chain for every note you create; do
+   not copy the chain of older day notes (older instances may hold week notes directly under a year,
+   which `/sb-lint` reports).
+2. **Parents.** Find each existing parent by its label within Daily, wherever it sits, and create only
+   the missing levels:
+   - **Year:** `#yearNote=YYYY`.
+   - **Week:** the ISO week of the date (Monday to Sunday, the week with the year's first Thursday is
+     week 1). Find it by `#weekNote` with that value; reuse it even if it sits directly under a year. In
+     `#weekPattern`, `{year}` is the **ISO week-year**: 2027-01-01 belongs to `2026-W53`.
+   - **Month:** `#monthNote=YYYY-MM`. A **new** week note goes under the month (and year) of its Monday.
+     If the week also holds days of another month, **clone** it (`clone_note`) under that month too,
+     creating the month (and year) if it is missing. Never create a second week note for the same week.
+   - Without a week level, the day goes directly under its month.
 3. **Titles** come from the patterns on the Daily root (`#yearPattern`, `#monthPattern`, `#weekPattern`,
-   `#datePattern`; Trilium defaults where a pattern is missing). `{weekDay}` is the English day name.
+   `#datePattern`; Trilium defaults where a pattern is missing: `{year}`, `{monthNumberPadded} - {month}`).
+   `{weekDay}` and `{month}` are English names.
 4. **Labels** on each created note: the Trilium label of its level with the value in the format already
    used by existing notes of that level (look at one first; defaults: `#yearNote=2026`,
-   `#monthNote=2026-11`, `#weekNote=2026-W44`, `#dateNote=2026-11-01`).
+   `#monthNote=2026-11`, `#weekNote=2026-W44`, `#dateNote=2026-11-01`). Set no `#iconClass`: day and week
+   notes get their icon from the template, year and month notes have none, as when Trilium creates them.
 5. **Templates:** set `~template` on a new day note to the target of the Daily root's `~dateTemplate`, on
    a new week note to the target of `~weekTemplate`, and seed the content from that template note.
-6. **Sorting:** if the Daily root's `#sorted` is **not** inheritable (check the attribute with
-   `get_attributes`), also set `#sorted` and `#sortDirection=desc` on every year, month and week note you
-   create.
-7. **Roll-over from the last working day** (only when creating a new day note). The Daily Stand-Up fields
-   live under **📅 Meetings → ⏰ Daily Stand-Up**. From the most recent existing day note, copy as starting
-   drafts (postfix ` (draft, copy from previous day)`, verbatim, never summarized; empty source → empty
-   target):
+6. **Sorting:** set an own, non-inheritable `#sorted` (empty value) on every new week note, as Trilium
+   does. If the Daily root's `#sorted` is **not** inheritable (check the attribute with `get_attributes`),
+   also set `#sorted` and `#sortDirection=desc` on every year, month and week note you create.
+
+**Fill a new or unfilled day.** A day note counts as **unfilled** when you just created it, or when it
+was found (for example created by Trilium's calendar, *Open Today's Journal Note* or *New Note*) and both
+Daily Stand-Up fields, "What I did yesterday (last working day):" and "My plan for today:", are still
+empty. For an unfilled day:
+
+7. **Roll-over from the last working day.** The Daily Stand-Up fields live under **📅 Meetings → ⏰ Daily
+   Stand-Up**. From the most recent earlier day note, copy as starting drafts (postfix ` (draft, copy from
+   previous day)`, verbatim, never summarized; empty source → empty target):
    - its **"My plan for today:"** → the new day's **"What I did yesterday (last working day):"**;
    - its **"⏭️ For tomorrow"** section → the new day's **"My plan for today:"**.
-   The new day's own **"⏭️ For tomorrow"** starts empty; it is filled during the day and consumed into the
-   next day's plan. The previous plan is not copied into the new plan.
-8. **Offer the previous week's review** (only when creating the day note **also created a new week note**).
-   The week that just ended may never have been summarized: find the immediately preceding week note (the
-   `#weekNote` before the new one, by date); if it exists and its review is still unwritten (its body is
-   only the empty Week template), **offer** to write it (§6) — never write it unprompted. Skip the offer
-   when that week note is missing or already holds a review.
+   Write only into empty fields; never overwrite what is there. The new day's own **"⏭️ For tomorrow"**
+   starts empty; it is filled during the day and consumed into the next day's plan. The previous plan is
+   not copied into the new plan. A found day may be open in the user's editor: if its `dateModified` is
+   recent, say so before writing, and re-read it afterwards (umbrella `_Schema` §6, concurrent edits).
+8. **Offer the previous week's review** when the day's week note is **new**: you just created it, or it
+   was created today and its body is still only the empty Week template. The week that just ended may
+   never have been summarized: find the immediately preceding week note (the `#weekNote` before this one,
+   by date); if it exists and its review is still unwritten (its body is only the empty Week template),
+   **offer** to write it (§6) — never write it unprompted. Skip the offer when that week note is missing
+   or already holds a review.
 
 Never create a second note for a date that already exists. Report the path you created.
 
@@ -95,7 +133,18 @@ Never create a second note for a date that already exists. Report the path you c
 
 - A capture is a **child note of the day note** (not text in the day's body), so it can be moved and
   linked on its own. Title: short, proposed by the agent and stated.
-- Every capture carries **`#sbUntriaged`** until it is processed.
+- Every capture carries **`#sbUntriaged`** until it is processed. The Day template's
+  `#child:sbUntriaged` gives it to every note **created** as a child of a day note, so the agent's
+  captures and Trilium's inbox get it alike.
+- **Trilium's inbox is a way in.** Without an `#inbox` note (the Symbiont sets none), Trilium puts every
+  note created without a location under today's day note: *New Note* in the launch bar, `Ctrl+Alt+P`,
+  *New note* in the tray menu, the **Trilium Web Clipper**, and *Create note* in Jump to or the command
+  palette. These are captures. A web clip is foreign material: triage moves it to Sources (§5). The
+  Obsidian Web Clipper has no connection to Trilium and is not a way in.
+- `#child:sbUntriaged` only marks **new** children. A note moved or cloned under a day keeps its own
+  labels; a child of a day note with none of `#sbUntriaged`, `~sbAbout` or `status` is a probable unmarked
+  capture (`/sb-triage` offers it, `/sb-lint` reports it). An `#inbox` note anywhere in the instance
+  would redirect all inbox notes away from the journal.
 - A thought or idea also gets **`#sbMaturity=seed`** (not a to-do, link or fact).
 - `#sbOrigin` is omitted for your own input (`human` is the default for Daily).
 - **Cockpit / Untriaged** is the saved search over all open captures of every day.
@@ -161,4 +210,5 @@ Write in the sections of the Week template; append rather than overwrite what yo
 | templates | `_Templates/Day`, `_Templates/Week` (title + position), or the targets of `~dateTemplate` / `~weekTemplate` on the Daily root |
 | a day note | `#dateNote=YYYY-MM-DD` within Daily |
 | the week of a day | the day note's parent carrying `#weekNote` |
+| the month of a week | a parent of the week note carrying `#monthNote` (two for a week spanning months) |
 | open captures | `#sbUntriaged` within Daily (= Cockpit / Untriaged) |

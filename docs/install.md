@@ -247,13 +247,22 @@ done
 ## D — Build the skeleton and verify (new instance)
 
 1. **Build the skeleton** — on an empty Trilium instance, run **`/sb-init`** (in Claude Desktop: *"use
-   sb-init"*). Following `skeleton.md`, it creates `_README`, the umbrella `_Schema` (`#sbVersion=1.0.0`), the
+   sb-init"*). Following `skeleton.md`, it creates `_README`, the umbrella `_Schema` (`#sbVersion=1.1.0`), the
    four spaces with their `_Schema` notes, the journal configuration on Daily (week level, title patterns,
    day and week templates), the Kanban Board with its board config, the Cockpit saved searches and
    Proposals, `Hubs/_Index`, the Principles hub, the hub and synthesis templates, and Sources with its
    groups — ID-free, so it works on any instance. It asks for confirmation before creating under `root`
    and refuses if a `#sbSpace` space already exists.
-2. **Verify** — run `/sb-lint`; it loads the umbrella `_Schema` first (found by label) and reports on the
+2. **Set two Trilium options by hand** — the agent can't reach them over MCP, so `/sb-init` asks you to
+   set them at the end of its run. In Trilium's options (language and region section):
+   - *First day of the week*: **Monday**;
+   - *First week of the year*: **First week contains first Thursday (ISO 8601)**.
+
+   The install default of the second option (*First week contains first day of the year*) numbers the
+   weeks around the turn of the year differently from the agent, e.g. 2026-12-28 becomes `2027-W01`
+   instead of `2026-W53`. Trilium does not renumber existing week notes, so set it before your journal
+   has a week note after week 52.
+3. **Verify** — run `/sb-lint`; it loads the umbrella `_Schema` first (found by label) and reports on the
    system's health. If the umbrella `_Schema` is found and lint runs, the install is live.
 
 ## E — Updating

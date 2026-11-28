@@ -79,7 +79,14 @@ flag is set:
 2. Report what was created (count and tree). Tree order is human-owned — if a note did not land where
    wanted, the user reorders it by drag and drop.
 3. Suggest `/sb-lint` as the real proof that the agent finds everything by label (ID-free).
-4. Suggest a first `/sb-capture` or `/sb-daily` (creates today's journal note) and `/sb-hub` for the first
+4. **Mandatory manual step: the two Trilium options.** The agent can't set them over MCP. Ask the user
+   to open Trilium's options (language and region section) and set:
+   - *First day of the week*: **Monday**;
+   - *First week of the year*: **First week contains first Thursday (ISO 8601)** (the install default,
+     *First week contains first day of the year*, numbers weeks differently around the turn of the year).
+   Explain why (Daily `_Schema` §2), ask whether it is done, and end the run with `❓ Needs your answer`
+   until the user confirms.
+5. Suggest a first `/sb-capture` or `/sb-daily` (creates today's journal note) and `/sb-hub` for the first
    hub.
 
 Do **not** write to any `_Log` for the build itself (setup, not a content mutation).

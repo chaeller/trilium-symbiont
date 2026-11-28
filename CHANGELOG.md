@@ -10,9 +10,37 @@ All notable changes to Trilium Symbiont. The version is the system version `#sbV
 Each release lists what changed and, under **Upgrade**, what you have to do. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [1.1.0] — 2026-11-28
+
+**Trilium's own journal features work with the Symbiont.** The sidebar *Calendar*, *Open Today's Journal
+Note*, *New Note* and the Trilium Web Clipper create notes in Daily; the agent now finds, marks and fills
+them, and builds the journal the way Trilium does.
+
+### Added
+- **Inbox notes become captures:** the Day template carries `#child:sbUntriaged`, so every note created
+  under a day note — by *New Note*, `Ctrl+Alt+P`, the tray menu, the Trilium Web Clipper or the agent —
+  gets its own `#sbUntriaged` and shows in Cockpit / Untriaged. Daily `_Schema` §4 names these ways in;
+  web clips move to Sources at triage. The Obsidian Web Clipper is not supported.
+- **Two Trilium options are a setup step:** *First day of the week* = Monday, *First week of the year* =
+  *First week contains first Thursday (ISO 8601)*. `/sb-init` asks for them at the end of its run; the
+  `_README`, the README and `docs/install.md` list them.
+- **`/sb-lint`** reports week notes that don't match their ISO week, duplicate week notes, week notes
+  directly under a year (old chain), children of day notes that carry no capture mark, and an `#inbox`
+  label within the spaces.
+- **`/sb-triage`** also offers unmarked children of day notes as probable captures.
+- **`/sb-sync`** syncs the template attributes listed in `skeleton.md` (new scope item), so existing
+  instances get `#child:sbUntriaged`.
 
 ### Changed
+- **Journal chain year → month → week → day,** as Trilium builds it (Daily `_Schema` §3). The agent no
+  longer copies the chain of older day notes, uses ISO weeks (`{year}` is the ISO week-year, so
+  2027-01-01 is in `2026-W53`), clones a week that spans two months under both months, and sets `#sorted`
+  on new week notes like Trilium.
+- **A day note Trilium created still gets filled:** `/sb-daily` runs the stand-up roll-over and offers the
+  previous week's review also for a found day whose stand-up fields are still empty. It writes only into
+  empty fields.
+- **No own icons on journal notes:** day and week notes get their icon from the Day and Week templates;
+  year and month notes have none, as when Trilium creates them.
 - **Claude Desktop ZIPs on every release:** publishing a GitHub release builds the 12 skill ZIPs from its tag
   and attaches them (`.github/workflows/release.yml`). Claude Desktop users download them and need no clone
   or build; `docs/install.md` (section C) and the README point there.
@@ -29,10 +57,18 @@ Each release lists what changed and, under **Upgrade**, what you have to do. The
   what it assumes and asks before writing.
 
 ### Upgrade
-- Run `/sb-sync` to bring the new umbrella `_Schema` text into your instance.
+- **Before 2026-12-28:** in Trilium's options (language and region section) set *First week of the year*
+  to **First week contains first Thursday (ISO 8601)** and check that *First day of the week* is
+  **Monday**. Until then both week rules give the same week numbers for 2026; from 2026-12-28 on they
+  differ, and Trilium does not renumber week notes it has already made. If you have already clicked a
+  day from 2026-12-28 on in the calendar, delete that test day and its week note before switching.
+- Run `/sb-sync`: it updates the rulebooks, the `_README`, the `Daily` description, `#sbVersion` and adds
+  `#child:sbUntriaged` to the Day template.
+- Old week notes directly under a year (made by 1.0.0) keep working; `/sb-lint` lists them, and you move
+  them under their month only if you want to.
 - Kiro and Claude Code: the skills are linked to the repo; `git pull` is enough.
-- Claude Desktop: re-upload the ZIPs of `sb-daily`, `sb-capture` and `sb-init` (`/sb-sync` reads the
-  new rulebook from the installed `sb-init`).
+- Claude Desktop: re-upload the ZIPs of `sb-init`, `sb-sync`, `sb-daily`, `sb-capture`, `sb-lint` and
+  `sb-triage`.
 
 ## [1.0.0] — 2026-11-12
 

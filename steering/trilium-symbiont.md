@@ -19,7 +19,7 @@ inclusion: always
 
 | Space | `#sbSpace` | Purpose |
 |-------|-----------|---------|
-| **Daily** | `daily` | the Trilium journal (year / week / day) and the inbox for your own captures |
+| **Daily** | `daily` | the Trilium journal (year / month / week / day) and the inbox for your own captures |
 | **Cockpit** | `cockpit` | views: Kanban Board (clones), saved searches, Proposals queue |
 | **Hubs** | `hubs` | topics with areas, projects, tasks, notes, syntheses, concepts; Principles |
 | **Sources** | `sources` | immutable foreign sources |

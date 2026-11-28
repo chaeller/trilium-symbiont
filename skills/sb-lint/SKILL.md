@@ -25,8 +25,19 @@ notes. Notes with `#excludeFromLlm` are invisible to you; never try to reveal th
 
 **Daily**
 - Captures with `#sbUntriaged` older than 7 days (count, oldest first).
-- Day notes that break the journal rule: a `#dateNote` outside the level chain, two notes for one date,
-  a week note holding days from different weeks.
+- Day notes that break the journal rule (Daily `_Schema` §3): a `#dateNote` outside the level chain, two
+  notes for one date, a week note holding days from different weeks, two notes with the same `#weekNote`
+  value.
+- **Week numbering:** a week note whose days do not belong to the ISO week its `#weekNote` names (e.g.
+  2026-12-28 in `2027-W01`). It hints that Trilium's option *First week of the year* is not set to ISO
+  8601: point the user to Daily `_Schema` §2.
+- **Old level chain:** a week note directly under a year note (no month in between), written by older
+  skill versions. Report it; Trilium keeps reusing it, so nothing breaks. Move it under its month only on
+  the user's request and confirmation (the tree is human-owned).
+- **Unmarked captures:** children of a day note with none of `#sbUntriaged`, `~sbAbout` or `status` (a note
+  moved or cloned there, or made before the Day template had `#child:sbUntriaged`). Offer `/sb-triage`.
+  Leave out `#template` notes.
+- An `#inbox` label within the spaces (it redirects every *New Note* away from the journal).
 - Foreign-looking material in the journal (pasted articles, clips) → propose a move to Sources.
 
 **Cockpit**

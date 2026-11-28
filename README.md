@@ -45,7 +45,7 @@ with every command and example, is the `_README` note in your Trilium; you can a
 |------|------------|
 | `skills/sb-*/` | The twelve operation-centric skills, each a folder with a `SKILL.md` in the [Agent Skills](https://agentskills.io) format: `sb-capture`, `sb-triage`, `sb-research`, `sb-ingest`, `sb-query`, `sb-lint`, `sb-task`, `sb-daily`, `sb-hub`, `sb-review`, and for setup and maintenance **`sb-init`** (bootstraps an empty instance) and **`sb-sync`** (one-way repo→live update within one major version). |
 | `skills/sb-init/assets/skeleton.md` | **Build specification** of the tree: every skeleton note in order with type, labels, relations, icon; journal defaults; Board defaults; saved searches. Read by `sb-init` and `sb-sync`. |
-| `skills/sb-init/assets/_Schema-umbrella.md` | **Umbrella rulebook** — read first every session: scope, spaces, `#sb*` attributes, `#sbControl`, security, retrieval. Lives in Trilium as the top-level `#sbType=schema` note (`#sbVersion=1.0.0`). |
+| `skills/sb-init/assets/_Schema-umbrella.md` | **Umbrella rulebook** — read first every session: scope, spaces, `#sb*` attributes, `#sbControl`, security, retrieval. Lives in Trilium as the top-level `#sbType=schema` note (`#sbVersion=1.1.0`). |
 | `skills/sb-init/assets/{daily,cockpit,hubs,sources}/_Schema.md` | **Space rulebooks** — journal and captures; Board, saved searches, proposals; hubs, syntheses, concepts, Principles; immutable sources and the ingest queue. Each is the `#sbType=schema` note within its space root. |
 | `skills/sb-init/assets/_README.md` | The **user guide**, shown on the top-level `_README` note: spaces, flow, who changes what, attributes, every command with examples. |
 | `skills/sb-init/assets/templates/` | **Templates** `day.md`, `week.md` (Trilium journal; the week note is the weekly review), `hub.md`, `synthesis.md`. This is the only copy: `sb-daily` (day, week) and `sb-hub` (hub, synthesis) read their fallback templates from here, and the build script bundles them into those skills' Claude Desktop ZIPs. |
@@ -145,7 +145,9 @@ needs no clone: download the skill ZIPs from the [latest release](https://github
 ### First run
 
 In a new session, run **`/sb-init`** on an empty Trilium instance (it builds the four spaces and the
-rulebooks), or **`/sb-lint`** on an existing one. What `/sb-init` builds, in detail:
+rulebooks), or **`/sb-lint`** on an existing one. Then set two options in Trilium (language and region
+section), which the agent can't reach: *First day of the week* = **Monday**, *First week of the year* =
+**First week contains first Thursday (ISO 8601)**. What `/sb-init` builds, in detail:
 [docs/install.md](docs/install.md#d--build-the-skeleton-and-verify-new-instance).
 
 ## Updating
